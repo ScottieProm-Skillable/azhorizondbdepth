@@ -107,38 +107,38 @@ Now that the extension is on the allow list, you connect to the database and ins
 
 2. Open Azure Cloud Shell (Bash) and connect to the Northstar database. Replace \<read-write-endpoint\> with the **Read-Write endpoint** that you saved in above step.
 
-   ```bash
-   psql "host=<read-write-endpoint> port=5432 dbname=northstar_ops user=NorthstarAdmin sslmode=require"
-   ```
-   Enter the password **Password@123!** when prompted.
-
-   ![Screenshot](media/image16.png)
+      ```bash
+      psql "host=<read-write-endpoint> port=5432 dbname=northstar_ops user=NorthstarAdmin sslmode=require"
+      ```
+      Enter the password **Password@123!** when prompted.
+   
+      ![Screenshot](media/image16.png)
 
 3. Confirm that the allow list is in effect:
 
-   ```sql
-   SHOW azure.extensions;
-   ```
-
-   **Expected result:** The value includes pg_stat_statements.
-
-   ![Screenshot](media/image17.png)
+      ```sql
+      SHOW azure.extensions;
+      ```
+   
+      **Expected result:** The value includes pg_stat_statements.
+   
+      ![Screenshot](media/image17.png)
 
 4. Install the extension and check its version:
 
-   ```sql
-   CREATE EXTENSION IF NOT EXISTS pg_stat_statements;
-
-   SELECT extname, extversion
-   FROM pg_extension
-   WHERE extname = 'pg_stat_statements';
-   ```
-
-   **Expected result:** One row for pg_stat_statements. Version 1.11 is the version listed for PostgreSQL 17.
-
-   ![Screenshot](media/image18.png)
-
-   ![Screenshot](media/image19.png)
+      ```sql
+      CREATE EXTENSION IF NOT EXISTS pg_stat_statements;
+   
+      SELECT extname, extversion
+      FROM pg_extension
+      WHERE extname = 'pg_stat_statements';
+      ```
+   
+      **Expected result:** One row for pg_stat_statements. Version 1.11 is the version listed for PostgreSQL 17.
+   
+      ![Screenshot](media/image18.png)
+   
+      ![Screenshot](media/image19.png)
 
 ### Task 3: Create and load the telemetry table
 
