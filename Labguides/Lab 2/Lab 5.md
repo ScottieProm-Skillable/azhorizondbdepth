@@ -67,29 +67,33 @@ The pg_stat_statements library is preloaded on every HorizonDB instance. For sec
 
    ![Screenshot](media/image7.png)
 
-5. Search for +++azure.extension+++ and then select **pg_stat_statements**. Select **Create**.
+5. Search for +++pg_stat_statements.track+++ and set the value to top for pg_stat_statements parameter.
+   
+   ![Screenshot](media/img7.png)
+   
+6. Search for +++azure.extension+++ and then select **pg_stat_statements**. Select **Create**.
 
    ![Screenshot](media/image8.png)
 
-6. Wait for few minutes to complete the deployment. Then select **Go to resource**.
+7. Wait for few minutes to complete the deployment. Then select **Go to resource**.
 
    ![Screenshot](media/image9.png)
 
-7. Open the newly created parameter group.
+8. Open the newly created parameter group.
 
    ![Screenshot](media/image10.png)
 
-8. Under **Compute pools**, select **Add compute pool**, select the checkbox for your cluster's **defaultpool**, and then select **Add**.
+9. Under **Compute pools**, select **Add compute pool**, select the checkbox for your cluster's **defaultpool**, and then select **Add**.
 
    ![Screenshot](media/image11.png)
 
    ![Screenshot](media/image12.png)
 
-9. Verify that the assignment to **defaultpool** shows as complete. Because azure.extensions is a dynamic parameter, no restart is required.
+10. Verify that the assignment to **defaultpool** shows as complete. Because azure.extensions is a dynamic parameter, no restart is required.
 
    ![Screenshot](media/image13.png)
 
-10. To verify.
+11. Verify that the assignment to **defaultpool** shows as complete. Because azure.extensions is a dynamic parameter, no restart is required.
 
     ![Screenshot](media/image14.png)
 
@@ -194,10 +198,12 @@ The shift-end dashboard shows one machine for one day. In this task, you turn on
 
    ```sql
    \timing on
+   ```
+   ```sql
    SELECT pg_stat_statements_reset();
    ```
 
-   ![Screenshot](media/image23.png)
+   ![](./media/img8.png)
 
 2. Run the dashboard query with its execution plan:
 
@@ -283,7 +289,7 @@ Query the pg_stat_statements view to see which statements consume the most execu
 
    **Expected result:** The dashboard query appears with calls of 3 or more and a high total time, because it repeats. The fleet report has a single call but a high mean time.
 
-   ![Screenshot](media/image30.png)
+   ![](./media/img9.png)
 
 > **Why this matters** Sorting by total time finds queries that are costly because they run often. Sorting by mean time finds queries that are individually heavy. They need different fixes: an index for the first, and read offloading or more compute for the second.
 
@@ -381,7 +387,7 @@ In this task, you connect to the read-only endpoint, confirm that you're on a re
    psql "host=<read-only-endpoint> port=5432 dbname=northstar_ops user=NorthstarAdmin sslmode=require"
    ```
 
-   Enter the password +++ Password@123!+++ when prompted.
+   Enter the password +++Password@123!+++ when prompted.
 
    ![Screenshot](media/image44.png)
 
@@ -453,7 +459,7 @@ After the restart, reconnect and rerun the fleet report to see what changed and 
    psql "host=<read-write-endpoint> port=5432 dbname=northstar_ops user=NorthstarAdmin sslmode=require"
    ```
 
-   Enter the password +++ Password@123!+++ when prompted.
+   Enter the password +++Password@123!+++ when prompted.
 
    ![Screenshot](media/image52.png)
 
