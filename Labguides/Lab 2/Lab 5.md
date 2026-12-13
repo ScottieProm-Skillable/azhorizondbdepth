@@ -105,13 +105,12 @@ Now that the extension is on the allow list, you connect to the database and ins
 
    ![Screenshot](media/image15.png)
 
-2. Open Azure Cloud Shell (Bash) and connect to the Northstar database. Replace \<read-write-endpoint\> with the **Read-Write** **endpoint** that you saved in above step.
+2. Open Azure Cloud Shell (Bash) and connect to the Northstar database. Replace \<read-write-endpoint\> with the **Read-Write endpoint** that you saved in above step.
 
    ```bash
    psql "host=<read-write-endpoint> port=5432 dbname=northstar_ops user=NorthstarAdmin sslmode=require"
    ```
-
-   Enter the password +++ Password@123!+++ when prompted.
+   Enter the password +++Password@123!+++ when prompted.
 
    ![Screenshot](media/image16.png)
 
