@@ -110,7 +110,7 @@ Now that the extension is on the allow list, you connect to the database and ins
    ```bash
    psql "host=<read-write-endpoint> port=5432 dbname=northstar_ops user=NorthstarAdmin sslmode=require"
    ```
-   Enter the password +++Password@123!+++ when prompted.
+   Enter the password **Password@123!** when prompted.
 
    ![Screenshot](media/image16.png)
 
